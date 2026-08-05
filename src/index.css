@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --bg-primary: #fbfbfc;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --color-accent: #f97316; /* Orange silhouette / accents */
+  --color-sky-start: #e0f2fe; /* Light pastel sky blue */
+  --color-sky-end: #ffedd5; /* Pastel orange sky bottom */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-sans);
+  background-color: #0f1a2e; /* Dark background behind game canvas */
+  color: var(--text-primary);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  touch-action: none; /* prevent page scroll on touch */
+  /* Prevent iOS Safari bounce/pull-to-refresh */
+  position: fixed;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: auto;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  height: 100dvh; /* dynamic viewport height for mobile */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}

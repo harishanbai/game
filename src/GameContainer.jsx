@@ -51,7 +51,7 @@ const PLAYER_WIDTH = 35;
 const PLAYER_HEIGHT = 75;
 const GRAVITY = 1.35;   // heavy gravity — fast arc, no float, realistic athletic hop
 const JUMP_FORCE = -12.5;  // snappy burst, but heavy gravity pulls down fast (~35% lower peak)
-const TARGET_DISTANCE = 1500; // Requirement: 1500m
+const TARGET_DISTANCE = 2000; // Requirement: 2000m
 const TOTAL_TIME = 25;   // Requirement: 25s challenge
 const PIXELS_PER_METER = 8;
 const FINISH_LINE_WORLD_X = TARGET_DISTANCE * PIXELS_PER_METER;
@@ -442,7 +442,9 @@ export default function GameContainer() {
       const t = gameLoopTime.current;
 
       // Ã¢â€â‚¬Ã¢â€â‚¬ Speed (UNCHANGED) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
-      const currentSpeed = BASE_SPEED + Math.min(gameLoopTime.current / 25, 1) * SPEED_RAMP;
+      const milestoneTier = Math.floor(distanceRef.current / 500);
+      const milestoneSpeedBoost = milestoneTier * 35;
+      const currentSpeed = BASE_SPEED + milestoneSpeedBoost + Math.min(gameLoopTime.current / 25, 1) * SPEED_RAMP;
 
       // Ã¢â€â‚¬Ã¢â€â‚¬ Distance (UNCHANGED) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
       distanceRef.current += currentSpeed / 60;
@@ -1372,7 +1374,7 @@ export default function GameContainer() {
             <h1 className="modal-title-light start-title">Roof Runner</h1>
             <div className="modal-subtitle-badge">ROOFTOP DASH CHALLENGE</div>
             <p className="modal-description-light">
-              Leap across realistic city office rooftops, collect SmartFood gold coins, and reach <strong>1500 meters!</strong>
+              Leap across realistic city office rooftops, collect SmartFood gold coins, and reach <strong>2000 meters!</strong>
             </p>
 
             <div className="instructions-list-light">
@@ -1388,7 +1390,7 @@ export default function GameContainer() {
               </div>
               <div className="instruction-item-light">
                 <span className="key-badge-light">Goal</span>
-                <span>Reach <strong>1500m</strong> to WIN!</span>
+                <span>Reach <strong>2000m</strong> to WIN!</span>
               </div>
             </div>
 
@@ -1425,7 +1427,7 @@ export default function GameContainer() {
                 <div className="win-stat-icon">🚩</div>
                 <div className="win-stat-info">
                   <div className="win-stat-label">DISTANCE</div>
-                  <div className="win-stat-value">1500m</div>
+                  <div className="win-stat-value">2000m</div>
                 </div>
               </div>
             </div>

@@ -2,10 +2,14 @@ import React, { useState, useEffect, useRef } from 'react';
 import './GameContainer.css';
 import playerSheetUrl from './assets/player_sheet.jpg';
 import logo1Url from './assets/logo1.png';
-import logo2Url from './assets/logo2.png';
 import logo3Url from './assets/logo3.png';
 import logo4Url from './assets/logo4.png';
-import logo5Url from './assets/logo5.png';
+import logoFynoUrl from './assets/logo_fyno.png';
+import logoOrangeUrl from './assets/logo_orange.png';
+import billzzyUrl from './assets/billzzy.webp';
+import ciphergateUrl from './assets/ciphergate_lo_go.webp';
+import toolsNewLogoUrl from './assets/tools-new-logo.webp';
+import heroUrl from './assets/hero.png';
 
 // Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ 
 //  SmartFood Realistic Office Building Style Configs
@@ -158,7 +162,7 @@ export default function GameContainer() {
       const width = 350 + Math.random() * 250;
       const y     = Math.max(300, Math.min(440, 380 + (Math.random() - 0.5) * 80));
       const styleIndex = Math.floor(Math.random() * BUILDING_STYLES.length);
-      const logoIndex  = logoSequenceRef.current++ % 5; // sequential logo
+      const logoIndex  = logoSequenceRef.current++; // sequential logo
       platformsRef.current.push({ x: lastX + gap, y, width, height: CANVAS_HEIGHT - y, styleIndex, logoIndex });
       lastX = lastX + gap + width;
     }
@@ -182,7 +186,7 @@ export default function GameContainer() {
         break;
       } else {
         const styleIndex = Math.floor(Math.random() * BUILDING_STYLES.length);
-        const logoIndex  = logoSequenceRef.current++ % 5; // sequential logo
+        const logoIndex  = logoSequenceRef.current++; // sequential logo
         platformsRef.current.push({ x: nextX, y, width, height: CANVAS_HEIGHT - y, styleIndex, logoIndex });
       }
       last = platformsRef.current[platformsRef.current.length - 1];
@@ -296,7 +300,17 @@ export default function GameContainer() {
 
   // â”€â”€â”€ Platform Logos Loader (all 5 brands) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   useEffect(() => {
-    const urls = [logo1Url, logo2Url, logo3Url, logo4Url, logo5Url];
+    const urls = [
+      logo1Url,
+      logo3Url,
+      logo4Url,
+      logoFynoUrl,
+      logoOrangeUrl,
+      billzzyUrl,
+      ciphergateUrl,
+      toolsNewLogoUrl,
+      heroUrl,
+    ];
     const images = urls.map(url => {
       const img = new Image();
       img.src = url;
@@ -388,24 +402,7 @@ export default function GameContainer() {
 
   // Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Timer (UNCHANGED logic) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 
-  useEffect(() => {
-    let timer;
-    if (gameState === 'PLAYING') {
-      timer = setInterval(() => {
-        setTimeLeft((prev) => {
-          const next = prev - 1;
-          timeLeftRef.current = next;
-          if (next <= 0) {
-            setGameState((state) => (state === 'PLAYING' ? 'LOST_TIME' : state));
-            clearInterval(timer);
-            return 0;
-          }
-          return next;
-        });
-      }, 1000);
-    }
-    return () => clearInterval(timer);
-  }, [gameState]);
+  // ── Timer removed per design ──────────────────────────────────────────
 
   // Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Keyboard Controls (UNCHANGED logic) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 
@@ -445,8 +442,7 @@ export default function GameContainer() {
       const t = gameLoopTime.current;
 
       // Ã¢â€â‚¬Ã¢â€â‚¬ Speed (UNCHANGED) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
-      const timeElapsed  = TOTAL_TIME - timeLeftRef.current;
-      const currentSpeed = BASE_SPEED + (timeElapsed / TOTAL_TIME) * SPEED_RAMP;
+      const currentSpeed = BASE_SPEED + Math.min(gameLoopTime.current / 25, 1) * SPEED_RAMP;
 
       // Ã¢â€â‚¬Ã¢â€â‚¬ Distance (UNCHANGED) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
       distanceRef.current += currentSpeed / 60;
@@ -882,31 +878,37 @@ export default function GameContainer() {
     }
 
     // ── SmartFood Billboards & Branded Signs (one per building, larger, sequential)
-    if (rw >= 160 && platform.logoIndex >= 0) {
+    if (rw >= 140 && platform.logoIndex >= 0) {
       drawSmartFoodBillboard(ctx, rx, ry, rw, platform.logoIndex);
     }
   };
 
-  // ── SmartFood Billboard Sign — 2.5× larger, sequential logo, one per building ──
+  // ── SmartFood Billboard Sign — Enhanced visibility, 2.5–3× larger, multi-pass glow & crisp backdrop ──
   const drawSmartFoodBillboard = (ctx, rx, ry, rw, logoIndex) => {
-    const signW = Math.min(260, rw - 30);
-    const signH = 110;
+    const signW = Math.min(300, rw - 20);
+    const signH = 130;
     const signX = rx + (rw - signW) / 2;
-    const signY = ry + 16;
+    const signY = ry + 12;
 
     // Use sequential logoIndex assigned at platform creation — no randomness
     const logos   = logoImagesRef.current;
     const logoImg = (logos.length && logoIndex >= 0) ? logos[logoIndex % logos.length] : null;
 
+    // 1. Elevated Card Backdrop with Drop Shadow
     ctx.save();
-    ctx.shadowColor   = 'rgba(0, 0, 0, 0.18)';
-    ctx.shadowBlur    = 14;
-    ctx.shadowOffsetY = 5;
-    rrect(ctx, signX, signY, signW, signH, 16, '#ffffff', '#0284c7', 3);
+    ctx.shadowColor   = 'rgba(0, 0, 0, 0.32)';
+    ctx.shadowBlur    = 18;
+    ctx.shadowOffsetY = 6;
+    rrect(ctx, signX, signY, signW, signH, 16, '#ffffff', '#0284c7', 3.5);
+    ctx.restore();
+
+    // 2. Subtle Top Accent Bar & Inner Light Gradient for High Contrast
+    ctx.save();
+    rrect(ctx, signX + 2, signY + 2, signW - 4, 6, 4, '#0ea5e9', null, 0);
     ctx.restore();
 
     if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
-      const padX  = 18, padY = 14;
+      const padX  = 14, padY = 12;
       const maxW  = signW - padX * 2;
       const maxH  = signH - padY * 2;
       const scale = Math.min(maxW / logoImg.naturalWidth, maxH / logoImg.naturalHeight);
@@ -914,13 +916,33 @@ export default function GameContainer() {
       const lh    = logoImg.naturalHeight * scale;
       const lx    = signX + (signW - lw) / 2;
       const ly    = signY + (signH - lh) / 2;
+
+      ctx.save();
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+
+      // Pass A: Soft White Outer Glow for contrast against any dark details
+      ctx.shadowColor = 'rgba(255, 255, 255, 0.95)';
+      ctx.shadowBlur  = 12;
       ctx.drawImage(logoImg, lx, ly, lw, lh);
+
+      // Pass B: Sharp Drop Shadow for depth
+      ctx.shadowColor   = 'rgba(15, 23, 42, 0.2)';
+      ctx.shadowBlur    = 5;
+      ctx.shadowOffsetY = 2;
+      ctx.drawImage(logoImg, lx, ly, lw, lh);
+
+      // Pass C: Final Crisp Sharp Logo Overlay
+      ctx.shadowColor = 'transparent';
+      ctx.drawImage(logoImg, lx, ly, lw, lh);
+
+      ctx.restore();
     } else {
-      ctx.fillStyle      = '#64748b';
-      ctx.font           = 'bold 14px Outfit, sans-serif';
-      ctx.textAlign      = 'center';
-      ctx.textBaseline   = 'middle';
-      ctx.fillText('SPONSOR', signX + signW / 2, signY + signH / 2);
+      ctx.fillStyle    = '#64748b';
+      ctx.font         = 'bold 16px Outfit, sans-serif';
+      ctx.textAlign    = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('BRAND LOGO', signX + signW / 2, signY + signH / 2);
     }
   };
 
@@ -1297,18 +1319,9 @@ export default function GameContainer() {
         className="game-canvas"
       />
 
-      {/* â”€â”€ LIGHT THEME HUD CARDS â”€â”€ */}
+      {/* ── LIGHT THEME HUD CARDS ── */}
       <div className="game-hud" style={{ display: gameState === 'PLAYING' ? 'flex' : 'none' }}>
-        {/* Timer Card (Top Left) */}
-        <div className={`hud-card hud-timer-light${timeLeft <= 5 ? ' warning' : ''}`}>
-          <div className="hud-card-icon timer-icon">T</div>
-          <div className="hud-card-content">
-            <div className="hud-label-light">TIME LEFT</div>
-            <div className="hud-value-light timer-val">{timeLeft}s</div>
-          </div>
-        </div>
-
-        {/* Coin Card (Top Center) */}
+        {/* Coin Card (Top Left) */}
         <div className="hud-card hud-coins-light">
           <div className="hud-card-icon coin-icon">SF</div>
           <div className="hud-card-content">
@@ -1330,7 +1343,7 @@ export default function GameContainer() {
         </div>
       </div>
 
-      {/* â”€â”€ LARGE ORANGE JUMP BUTTON (Bottom Right) â”€â”€ */}
+      {/* ── LARGE ORANGE JUMP BUTTON (Bottom Right) ── */}
       {gameState === 'PLAYING' && (
         <button
           className="jump-btn-orange"
@@ -1347,14 +1360,14 @@ export default function GameContainer() {
         </button>
       )}
 
-      {/* â”€â”€ Start Screen â”€â”€ */}
+      {/* ── Start Screen ── */}
       {gameState === 'START' && (
         <div className="overlay-screen-light">
           <div className="modal-card-light">
             <h1 className="modal-title-light">SmartFood Runner</h1>
-            <p className="modal-subtitle-light">25S ROOFTOP DASH CHALLENGE</p>
+            <p className="modal-subtitle-light">ROOFTOP DASH CHALLENGE</p>
             <p className="modal-description-light">
-              Leap across realistic city office rooftops, collect SmartFood gold coins, and reach <strong>1500 meters</strong> in <strong>25 seconds!</strong>
+              Leap across realistic city office rooftops, collect SmartFood gold coins, and reach <strong>1500 meters!</strong>
             </p>
             <div className="instructions-list-light">
               <div className="instruction-item-light">
@@ -1369,7 +1382,7 @@ export default function GameContainer() {
               </div>
               <div className="instruction-item-light">
                 <span className="key-badge-light">Goal</span>
-                <span>Reach <strong>1500m</strong> in <strong>25s</strong> to WIN!</span>
+                <span>Reach <strong>1500m</strong> to WIN!</span>
               </div>
             </div>
             <button className="action-btn-orange" onClick={startGame}>
@@ -1379,7 +1392,7 @@ export default function GameContainer() {
         </div>
       )}
 
-      {/* â”€â”€ Result Screen â”€â”€ */}
+      {/* ── Result Screen ── */}
       {(gameState === 'WON' || gameState === 'LOST_FALLEN' || gameState === 'LOST_TIME') && (
         <div className="overlay-screen-light">
           <div className="modal-card-light">
@@ -1394,7 +1407,7 @@ export default function GameContainer() {
               <>
                 <h1 className="modal-title-light lose-title-light">GAME OVER</h1>
                 <div className="result-status-light lose">
-                  {gameState === 'LOST_FALLEN' ? 'You fell between buildings!' : 'Time ran out!'}
+                  You fell between buildings!
                 </div>
               </>
             )}

@@ -991,7 +991,7 @@ export default function GameContainer() {
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 8px Outfit, sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText('SF', cx, cy + 0.5);
+      ctx.fillText('TV', cx, cy + 0.5);
     }
   };
 
@@ -1079,7 +1079,7 @@ export default function GameContainer() {
 
     ctx.fillStyle = '#475569';
     ctx.font = 'bold 11px Outfit, sans-serif';
-    ctx.fillText('Ã¢Ëœâ€¦ 1500 METERS Ã¢Ëœâ€¦', rx + 86, ry - 136);
+    ctx.fillText('★ 1500 METERS ★', rx + 86, ry - 136);
     ctx.restore();
   };
 
@@ -1241,7 +1241,7 @@ export default function GameContainer() {
     ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 1.1;
     ctx.beginPath(); ctx.arc(4, NECK_Y + 8, 6, 0, Math.PI * 2); ctx.stroke();
     ctx.fillStyle = '#dc2626'; ctx.font = 'bold 5.5px Outfit,sans-serif';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('SF', 4, NECK_Y + 8.5);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('TV', 4, NECK_Y + 8.5);
     ctx.restore();
 
     // 4. Head
@@ -1342,7 +1342,7 @@ export default function GameContainer() {
       <div className="game-hud" style={{ display: gameState === 'PLAYING' ? 'flex' : 'none' }}>
         {/* Coin Card (Top Left) */}
         <div className="hud-card hud-coins-light">
-          <div className="hud-card-icon coin-icon">SF</div>
+          <div className="hud-card-icon coin-icon">TV</div>
           <div className="hud-card-content">
             <div className="hud-label-light">COINS</div>
             <div className="hud-value-light coin-val"><span ref={coinDisplayRef}>0</span></div>

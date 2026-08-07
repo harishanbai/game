@@ -11,6 +11,7 @@ import ciphergateUrl from './assets/ciphergate_lo_go.webp';
 import toolsNewLogoUrl from './assets/tools-new-logo.webp';
 
 import techVLogoUrl from './assets/tech-v-logo.webp';
+import RewardWheel from './RewardWheel';
 
 // Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ 
 //  SmartFood Realistic Office Building Style Configs
@@ -51,7 +52,7 @@ const PLAYER_WIDTH = 35;
 const PLAYER_HEIGHT = 75;
 const GRAVITY = 1.35;   // heavy gravity — fast arc, no float, realistic athletic hop
 const JUMP_FORCE = -12.5;  // snappy burst, but heavy gravity pulls down fast (~35% lower peak)
-const TARGET_DISTANCE = 2000; // Requirement: 2000m
+const TARGET_DISTANCE = 1500; // Requirement: 1500m
 const TOTAL_TIME = 25;   // Requirement: 25s challenge
 const PIXELS_PER_METER = 8;
 const FINISH_LINE_WORLD_X = TARGET_DISTANCE * PIXELS_PER_METER;
@@ -299,7 +300,7 @@ export default function GameContainer() {
     setGameState('PLAYING');
   };
 
-  // â”€â”€â”€ Platform Logos Loader (all 5 brands) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ─── Platform Logos Loader (all 5 brands) ──────────────────
   useEffect(() => {
     const urls = [
       logo1Url,
@@ -442,22 +443,23 @@ export default function GameContainer() {
       const t = gameLoopTime.current;
 
       // Ã¢â€â‚¬Ã¢â€â‚¬ Speed (UNCHANGED) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
-      const milestoneTier = Math.floor(distanceRef.current / 500);
-      const milestoneSpeedBoost = milestoneTier * 35;
-      const currentSpeed = BASE_SPEED + milestoneSpeedBoost + Math.min(gameLoopTime.current / 25, 1) * SPEED_RAMP;
+      // ── Smooth speed ramp (Subway-Surfers-style: continuous, no milestone spikes) ──
+      // progress 0→1 over the run; speed rises linearly from BASE_SPEED to BASE_SPEED+SPEED_RAMP
+      const progress = Math.min(distanceRef.current / TARGET_DISTANCE, 1);
+      const currentSpeed = BASE_SPEED + progress * SPEED_RAMP;
 
       // Ã¢â€â‚¬Ã¢â€â‚¬ Distance (UNCHANGED) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
       distanceRef.current += currentSpeed / 60;
       if (distanceRef.current >= TARGET_DISTANCE) {
         distanceRef.current = TARGET_DISTANCE;
-        setGameState('WON');
+        setGameState('WHEEL');
         return;
       }
 
       // Ã¢â€â‚¬Ã¢â€â‚¬ World position (UNCHANGED) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
       playerRef.current.worldX += (currentSpeed * PIXELS_PER_METER) / 60;
       if (playerRef.current.worldX >= FINISH_LINE_WORLD_X) {
-        setGameState('WON');
+        setGameState('WHEEL');
         return;
       }
 
@@ -1374,7 +1376,7 @@ export default function GameContainer() {
             <h1 className="modal-title-light start-title">Roof Runner</h1>
             <div className="modal-subtitle-badge">ROOFTOP DASH CHALLENGE</div>
             <p className="modal-description-light">
-              Leap across realistic city office rooftops, collect SmartFood gold coins, and reach <strong>2000 meters!</strong>
+              Leap across realistic city office rooftops, collect SmartFood gold coins, and reach <strong>1500 meters!</strong>
             </p>
 
             <div className="instructions-list-light">
@@ -1390,7 +1392,7 @@ export default function GameContainer() {
               </div>
               <div className="instruction-item-light">
                 <span className="key-badge-light">Goal</span>
-                <span>Reach <strong>2000m</strong> to WIN!</span>
+                <span>Reach <strong>1500m</strong> to WIN!</span>
               </div>
             </div>
 
@@ -1402,42 +1404,12 @@ export default function GameContainer() {
         </div>
       )}
 
-      {/* ── Goal Reached (Win) Screen ── */}
-      {gameState === 'WON' && (
-        <div className="overlay-screen-light win-screen-overlay">
-          <div className="modal-card-light win-modal-card">
-            {/* Tech Vaseegrah Logo */}
-            <div className="brand-logo-wrap">
-              <img src={techVLogoUrl} alt="Tech Vaseegrah" className="modal-brand-logo" />
-            </div>
-
-            <div className="celebration-badge-anim">🏆</div>
-            <h1 className="modal-title-light win-title-light">GOAL REACHED!</h1>
-            <p className="win-subtitle-text">Awesome job! You conquered the rooftop challenge!</p>
-
-            <div className="win-stats-container">
-              <div className="win-stat-box">
-                <div className="win-stat-icon">🪙</div>
-                <div className="win-stat-info">
-                  <div className="win-stat-label">COINS COLLECTED</div>
-                  <div className="win-stat-value">{coinCountRef.current}</div>
-                </div>
-              </div>
-              <div className="win-stat-box">
-                <div className="win-stat-icon">🚩</div>
-                <div className="win-stat-info">
-                  <div className="win-stat-label">DISTANCE</div>
-                  <div className="win-stat-value">2000m</div>
-                </div>
-              </div>
-            </div>
-
-            <button className="action-btn-green win-btn-animated" onClick={startGame}>
-              <span>PLAY AGAIN</span>
-              <span className="btn-icon-reload">🔄</span>
-            </button>
-          </div>
-        </div>
+      {/* ── Reward Wheel (shown after winning) ── */}
+      {gameState === 'WHEEL' && (
+        <RewardWheel
+          coinsCollected={coinCountRef.current}
+          onPlayAgain={startGame}
+        />
       )}
 
       {/* ── Game Over (Lose) Screen ── */}

@@ -50,14 +50,14 @@ const CANVAS_WIDTH = 1024;
 const CANVAS_HEIGHT = 576;
 const PLAYER_WIDTH = 35;
 const PLAYER_HEIGHT = 75;
-const GRAVITY = 1.35;   // heavy gravity — fast arc, no float, realistic athletic hop
-const JUMP_FORCE = -12.5;  // snappy burst, but heavy gravity pulls down fast (~35% lower peak)
+const GRAVITY = 1.32;   // heavy gravity — snappy fast arc, natural athletic hop
+const JUMP_FORCE = -13.2;  // subtle ~10-15% increase in jump height & distance for comfort
 const TARGET_DISTANCE = 1500; // Requirement: 1500m
 const TOTAL_TIME = 25;   // Requirement: 25s challenge
 const PIXELS_PER_METER = 8;
 const FINISH_LINE_WORLD_X = TARGET_DISTANCE * PIXELS_PER_METER;
-const BASE_SPEED = 140;  // doubled from 70 — faster run
-const SPEED_RAMP = 60;   // additional speed over time (was 30)
+const BASE_SPEED = 140;  // base running speed (140 at 0m)
+const SPEED_RAMP = 15;   // smooth continuous speed ramp (0m: 140 → 1500m: 155)
 
 // Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ 
 //  Helper: Rounded Rect
@@ -443,10 +443,9 @@ export default function GameContainer() {
       const t = gameLoopTime.current;
 
       // Ã¢â€â‚¬Ã¢â€â‚¬ Speed (UNCHANGED) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
-      // ── Smooth speed ramp (Subway-Surfers-style: continuous, no milestone spikes) ──
-      // progress 0→1 over the run; speed rises linearly from BASE_SPEED to BASE_SPEED+SPEED_RAMP
+      // ── Very slow, continuous frame-by-frame speed increase (0m: 140 → 1500m: 155) ──
       const progress = Math.min(distanceRef.current / TARGET_DISTANCE, 1);
-      const currentSpeed = BASE_SPEED + progress * SPEED_RAMP;
+      const currentSpeed = BASE_SPEED + progress * 15;
 
       // Ã¢â€â‚¬Ã¢â€â‚¬ Distance (UNCHANGED) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
       distanceRef.current += currentSpeed / 60;

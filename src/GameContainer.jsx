@@ -56,8 +56,8 @@ const TARGET_DISTANCE = 1500; // Requirement: 1500m
 const TOTAL_TIME = 25;   // Requirement: 25s challenge
 const PIXELS_PER_METER = 8;
 const FINISH_LINE_WORLD_X = TARGET_DISTANCE * PIXELS_PER_METER;
-const BASE_SPEED = 140;  // base running speed (140 at 0m)
-const SPEED_RAMP = 15;   // smooth continuous speed ramp (0m: 140 → 1500m: 155)
+const BASE_SPEED = 110;  // base running speed (110 at 0m)
+const SPEED_RAMP = 15;   // smooth continuous speed ramp (0m: 110 → 1500m: 125)
 
 // Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ Ã¢â€¢ 
 //  Helper: Rounded Rect
@@ -421,8 +421,24 @@ export default function GameContainer() {
         }
       }
     };
+
+    const handlePointerDown = (e) => {
+      if (gameState === 'PLAYING') {
+        if (e.clientX >= window.innerWidth / 2) {
+          if (playerRef.current.isGrounded) {
+            playerRef.current.vy = JUMP_FORCE;
+            playerRef.current.isGrounded = false;
+          }
+        }
+      }
+    };
+
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('pointerdown', handlePointerDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('pointerdown', handlePointerDown);
+    };
   }, [gameState]);
 
   // Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Main Game Loop Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
@@ -443,7 +459,7 @@ export default function GameContainer() {
       const t = gameLoopTime.current;
 
       // Ã¢â€â‚¬Ã¢â€â‚¬ Speed (UNCHANGED) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
-      // ── Very slow, continuous frame-by-frame speed increase (0m: 140 → 1500m: 155) ──
+      // ── Very slow, continuous frame-by-frame speed increase (0m: 110 → 1500m: 125) ──
       const progress = Math.min(distanceRef.current / TARGET_DISTANCE, 1);
       const currentSpeed = BASE_SPEED + progress * 15;
 
@@ -1346,22 +1362,7 @@ export default function GameContainer() {
         </div>
       </div>
 
-      {/* ── LARGE ORANGE JUMP BUTTON (Bottom Right) ── */}
-      {gameState === 'PLAYING' && (
-        <button
-          className="jump-btn-orange"
-          onPointerDown={(e) => {
-            e.preventDefault();
-            if (playerRef.current.isGrounded) {
-              playerRef.current.vy = JUMP_FORCE;
-              playerRef.current.isGrounded = false;
-            }
-          }}
-        >
-          <span className="jump-icon-orange">^</span>
-          <span className="jump-label-orange">JUMP</span>
-        </button>
-      )}
+
 
       {/* ── Start Screen ── */}
       {gameState === 'START' && (
@@ -1369,13 +1370,21 @@ export default function GameContainer() {
           <div className="modal-card-light start-modal-card">
             {/* Tech Vaseegrah Logo */}
             <div className="brand-logo-wrap">
-              <img src={techVLogoUrl} alt="Tech Vaseegrah" className="modal-brand-logo" />
+              <img
+                src={techVLogoUrl || '/tech-v-logo.webp'}
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = '/tech-v-logo.webp';
+                }}
+                alt="Tech Vaseegrah"
+                className="modal-brand-logo"
+              />
             </div>
 
             <h1 className="modal-title-light start-title">Roof Runner</h1>
             <div className="modal-subtitle-badge">ROOFTOP DASH CHALLENGE</div>
             <p className="modal-description-light">
-              Leap across realistic city office rooftops, collect SmartFood gold coins, and reach <strong>1500 meters!</strong>
+              Leap across realistic city office rooftops, collect gold coins, and reach <strong>1500 meters!</strong>
             </p>
 
             <div className="instructions-list-light">
@@ -1386,8 +1395,8 @@ export default function GameContainer() {
                 <span>Jump across buildings</span>
               </div>
               <div className="instruction-item-light">
-                <span className="jump-key-badge-orange">JUMP</span>
-                <span>Tap orange button (bottom-right)</span>
+                <span className="jump-key-badge-orange">TAP</span>
+                <span>Tap right half of screen to jump</span>
               </div>
               <div className="instruction-item-light">
                 <span className="key-badge-light">Goal</span>
@@ -1417,7 +1426,15 @@ export default function GameContainer() {
           <div className="modal-card-light lose-modal-card">
             {/* Tech Vaseegrah Logo */}
             <div className="brand-logo-wrap">
-              <img src={techVLogoUrl} alt="Tech Vaseegrah" className="modal-brand-logo" />
+              <img
+                src={techVLogoUrl || '/tech-v-logo.webp'}
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = '/tech-v-logo.webp';
+                }}
+                alt="Tech Vaseegrah"
+                className="modal-brand-logo"
+              />
             </div>
 
             <div className="defeat-badge-anim">⚠️</div>
